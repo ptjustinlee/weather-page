@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My weather page</title>
+<style>
+  body {
+    background: teal;
+    color: white;
+    font-family: sans-serif;
+    text-align: center;
+    padding-top: 100px;
+  }
+  #temperature {
+    font-size: 80px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PART 1: what people see -->
+  <h1>Weather in Edgewood</h1>
+  <p id="temperature">Loading...</p>
+
+  <script>
+    // PART 2: the place to ask about (change these to your city)
+    const latitude = 47.24;
+    const longitude = -122.31;
+
+    // PART 3: the same link you opened, with your numbers dropped in
+    const link = "https://api.open-meteo.com/v1/forecast"
+      + "?latitude=" + latitude
+      + "&longitude=" + longitude
+      + "&current=temperature_2m,apparent_temperature"
+      + "&temperature_unit=fahrenheit";
+
+    // PART 4: ask the API, then put its answer on the page
+    async function showWeather() {
+      const box = document.getElementById("temperature");
+      try {
+        const response = await fetch(link);
+        const data = await response.json();
+        box.textContent = data.current.temperature_2m + "°F, feels like " + data.current.apparent_temperature + "°F";
+      } catch (error) {
+        box.textContent = "Sorry, the weather didn't load.";
+      }
+    }
+
+    showWeather();
+  </script>
+
+</body>
+</html>
